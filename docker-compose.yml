@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  excel-mcp-server:
+    build: .
+    container_name: excel-mcp-server
+    networks:
+      - dify_default
+    ports:
+      - "8017:8017"
+    environment:
+      - EXCEL_FILES_PATH=/app/excel_files
+      - HOST=0.0.0.0
+      - PORT=8017
+    volumes:
+      - ./excel_files:/app/excel_files
+    restart: unless-stopped
+
+networks:
+  dify_default:
+    external: true
